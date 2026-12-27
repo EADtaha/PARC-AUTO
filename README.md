@@ -71,7 +71,6 @@ Le bouton « Compte de démonstration » sur la page de connexion remplit les ch
     └── app.js        navigation entre les vues, menu mobile, réinitialisation
 ```
 
-> Les fichiers de travail locaux (`.kiro/`, `reference_code/`, `plan.md`, `steering.md`, `cahier_des_charges_parc_auto.md`) sont ignorés par Git et ne font pas partie de la livraison.
 
 ## Données
 
