@@ -56,14 +56,11 @@ Le bouton « Compte de démonstration » sur la page de connexion remplit les ch
 
 ```
 .
+├── .gitignore
 ├── index.html        page de connexion
 ├── app.html          application (dashboard + CRUD)
 ├── style.css         feuille de style unique
 ├── README.md
-├── cahier_des_charges_parc_auto.md
-├── plan.md
-├── steering.md
-├── reference_code/   corrections de référence (style de code)
 └── js/
     ├── donnees.js    classes ES6, compte utilisateur, données initiales, localStorage
     ├── i18n.js       traductions FR / AR / EN, RTL, application de la langue
@@ -73,6 +70,8 @@ Le bouton « Compte de démonstration » sur la page de connexion remplit les ch
     ├── dashboard.js  KPI, graphiques et filtres du tableau de bord
     └── app.js        navigation entre les vues, menu mobile, réinitialisation
 ```
+
+> Les fichiers de travail locaux (`.kiro/`, `reference_code/`, `plan.md`, `steering.md`, `cahier_des_charges_parc_auto.md`) sont ignorés par Git et ne font pas partie de la livraison.
 
 ## Données
 
