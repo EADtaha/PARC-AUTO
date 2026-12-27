@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcAuto — Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barre utilitaire discrète (langue et thème) -->
+    <div class="login-barre-outils">
+        <label for="selecteurLangue" class="sr-seulement" data-i18n="navbar.langue">
+            Langue
+        </label>
+        <select
+            id="selecteurLangue"
+            class="selecteur-langue"
+            aria-label="Choisir la langue"
+            title="Langue / اللغة / Language"
+        >
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+            <option value="en">EN</option>
+        </select>
+
+        <button
+            class="btn btn-plat btn-icone"
+            id="btnModeSombre"
+            type="button"
+            aria-label="Basculer le mode sombre"
+            title="Mode sombre / Dark Mode"
+        >
+            <svg id="iconeLune" viewBox="0 0 22 22" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 width="20" height="20" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <svg id="iconeSoleil" class="cache" viewBox="0 0 22 22" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 width="20" height="20" aria-hidden="true">
+                <circle cx="11" cy="11" r="4"/>
+                <line x1="11" y1="1" x2="11" y2="3"/>
+                <line x1="11" y1="19" x2="11" y2="21"/>
+                <line x1="1" y1="11" x2="3" y2="11"/>
+                <line x1="19" y1="11" x2="21" y2="11"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="16.36" y1="16.36" x2="17.78" y2="17.78"/>
+                <line x1="4.22" y1="17.78" x2="5.64" y2="16.36"/>
+                <line x1="16.36" y1="5.64" x2="17.78" y2="4.22"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Page de connexion : panneau de marque + formulaire -->
+    <main class="page-login" id="pageLogin">
+
+        <!-- Panneau de présentation (desktop) -->
+        <aside class="login-presentation" aria-hidden="true">
+            <!-- Photo automobile externe (Unsplash) avec voile vert pour la lisibilité -->
+            <div class="login-presentation-fond">
+                <img
+                    class="login-presentation-photo"
+                    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80"
+                    alt=""
+                    loading="eager"
+                >
+            </div>
+            <div class="login-presentation-contenu">
+
+                <div class="login-marque">
+                    <span class="login-marque-icone">
+                        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 30l3.5-9h21l3.5 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <rect x="11" y="29" width="34" height="10" rx="3" stroke="currentColor" stroke-width="2.5"/>
+                            <circle cx="19" cy="40" r="3" stroke="currentColor" stroke-width="2.5"/>
+                            <circle cx="37" cy="40" r="3" stroke="currentColor" stroke-width="2.5"/>
+                            <path d="M19 29v-2M37 29v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <span class="login-marque-nom">ParcAuto</span>
+                </div>
+
+                <p class="login-presentation-slogan" data-i18n="login.sousTitre">
+                    Gestion de parc automobile
+                </p>
+
+                <ul class="login-atouts">
+                    <li>
+                        <span class="login-atout-icone">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="7" height="7" rx="1"/>
+                                <rect x="11" y="2" width="7" height="7" rx="1"/>
+                                <rect x="2" y="11" width="7" height="7" rx="1"/>
+                                <rect x="11" y="11" width="7" height="7" rx="1"/>
+                            </svg>
+                        </span>
+                        <span data-i18n="sidebar.dashboard">Tableau de bord</span>
+                    </li>
+                    <li>
+                        <span class="login-atout-icone">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 11l1.5-4h9l1.5 4"/>
+                                <rect x="2" y="10.5" width="16" height="6" rx="1.5"/>
+                                <circle cx="6" cy="17" r="1.5"/>
+                                <circle cx="14" cy="17" r="1.5"/>
+                            </svg>
+                        </span>
+                        <span data-i18n="sidebar.vehicules">Véhicules</span>
+                    </li>
+                    <li>
+                        <span class="login-atout-icone">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="16" height="14" rx="2"/>
+                                <line x1="6" y1="2" x2="6" y2="6"/>
+                                <line x1="14" y1="2" x2="14" y2="6"/>
+                                <line x1="2" y1="9" x2="18" y2="9"/>
+                                <line x1="6" y1="13" x2="8" y2="13"/>
+                                <line x1="10" y1="13" x2="14" y2="13"/>
+                            </svg>
+                        </span>
+                        <span data-i18n="sidebar.reservations">Réservations</span>
+                    </li>
+                    <li>
+                        <span class="login-atout-icone">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3-3a6 6 0 01-7.33 7.33l-6.15 6.15a2.12 2.12 0 01-3-3l6.15-6.15A6 6 0 0114.7 6.3z"/>
+                            </svg>
+                        </span>
+                        <span data-i18n="sidebar.maintenances">Maintenances</span>
+                    </li>
+                </ul>
+
+            </div>
+        </aside>
+
+        <!-- Zone du formulaire -->
+        <div class="login-zone">
+            <div class="login-carte">
+
+                <!-- Logo et titre -->
+                <div class="login-logo">
+                    <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="56" height="56" rx="14" fill="currentColor" fill-opacity="0.1"/>
+                        <path d="M14 30l3.5-9h21l3.5 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="11" y="29" width="34" height="10" rx="3" stroke="currentColor" stroke-width="2.5"/>
+                        <circle cx="19" cy="40" r="3" stroke="currentColor" stroke-width="2.5"/>
+                        <circle cx="37" cy="40" r="3" stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M19 29v-2M37 29v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h1>ParcAuto</h1>
+                    <p data-i18n="login.sousTitre">Gestion de parc automobile</p>
+                </div>
+
+                <!-- Zone d'erreur -->
+                <p id="erreurConnexion" role="alert" aria-live="polite"></p>
+
+                <!-- Formulaire de connexion -->
+                <form id="formulaireLogin" novalidate>
+
+                    <div class="login-champ-groupe">
+                        <label for="champEmail" class="champ" data-i18n="login.email">
+                            Adresse e-mail
+                        </label>
+                        <input
+                            type="email"
+                            id="champEmail"
+                            name="email"
+                            class="champ-saisie"
+                            placeholder="admin@app.com"
+                            autocomplete="username"
+                            required
+                            aria-required="true"
+                            aria-describedby="erreurConnexion"
+                        >
+                    </div>
+
+                    <div class="login-champ-groupe">
+                        <label for="champMotDePasse" class="champ" data-i18n="login.motDePasse">
+                            Mot de passe
+                        </label>
+                        <div class="champ-mot-de-passe">
+                            <input
+                                type="password"
+                                id="champMotDePasse"
+                                name="motDePasse"
+                                class="champ-saisie"
+                                placeholder="••••••••"
+                                autocomplete="current-password"
+                                required
+                                aria-required="true"
+                                aria-describedby="erreurConnexion"
+                                minlength="6"
+                            >
+                            <button
+                                type="button"
+                                class="btn-voir-mdp"
+                                id="btnVoirMdp"
+                                aria-label="Afficher le mot de passe"
+                                title="Afficher / Masquer"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-principal btn-pleine-largeur btn-connexion"
+                        id="btnConnexion"
+                        data-i18n="login.btnConnexion"
+                    >
+                        Se connecter
+                    </button>
+
+                </form>
+
+                <!-- Compte de démonstration -->
+                <div class="demo-comptes" role="note">
+                    <p class="demo-titre">
+                        <strong data-i18n="login.demo.titre">Compte de démonstration :</strong>
+                    </p>
+                    <div class="demo-ligne">
+                        <span class="demo-identifiants"><strong data-i18n="login.demo.proprietaire">Propriétaire :</strong> admin@app.com / admin123</span>
+                        <button type="button" class="btn-demo" id="btnDemoProprietaire" data-i18n="login.demo.remplir">Remplir</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Ordre de chargement strict : SweetAlert2 -> donnees -> i18n -> auth -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="js/donnees.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcAuto — Gestion de Parc Automobile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barre de navigation supérieure fixe -->
+    <header class="navbar" id="navbar">
+
+        <!-- Bouton menu burger (mobile) -->
+        <button
+            class="btn-burger"
+            id="btnBurger"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+            type="button"
+        >
+            <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" aria-hidden="true">
+                <line x1="2" y1="5" x2="20" y2="5"/>
+                <line x1="2" y1="11" x2="20" y2="11"/>
+                <line x1="2" y1="17" x2="20" y2="17"/>
+            </svg>
+        </button>
+
+        <!-- Logo et titre -->
+        <a href="app.html" class="navbar-logo" aria-label="ParcAuto — accueil">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12"/>
+                <path d="M6 15l1.75-4.5h8.5L18 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="4.5" y="14.5" width="19" height="6" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="9" cy="21" r="1.75" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="19" cy="21" r="1.75" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>ParcAuto</span>
+        </a>
+
+        <!-- Espace central -->
+        <div class="navbar-centre" aria-hidden="true"></div>
+
+        <!-- Contrôles à droite -->
+        <div class="navbar-droite">
+
+            <div class="bloc-utilisateur">
+                <span class="avatar-utilisateur" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="10" cy="7" r="3.2"/>
+                        <path d="M4 17a6 6 0 0112 0"/>
+                    </svg>
+                </span>
+                <span class="nom-utilisateur" id="nomUtilisateur" aria-live="polite"></span>
+            </div>
+
+            <label for="selecteurLangue" class="sr-seulement" data-i18n="navbar.langue">
+                Langue
+            </label>
+            <select
+                id="selecteurLangue"
+                class="selecteur-langue"
+                aria-label="Choisir la langue"
+                title="Langue / اللغة / Language"
+            >
+                <option value="fr">FR</option>
+                <option value="ar">AR</option>
+                <option value="en">EN</option>
+            </select>
+
+            <!-- Bouton Mode Sombre -->
+            <button
+                class="btn btn-plat btn-sm btn-icone"
+                id="btnModeSombre"
+                type="button"
+                aria-label="Basculer le mode sombre"
+                title="Mode sombre / Dark Mode"
+            >
+                <svg id="iconeLune" viewBox="0 0 22 22" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     width="20" height="20" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+                <svg id="iconeSoleil" class="cache" viewBox="0 0 22 22" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     width="20" height="20" aria-hidden="true">
+                    <circle cx="11" cy="11" r="4"/>
+                    <line x1="11" y1="1" x2="11" y2="3"/>
+                    <line x1="11" y1="19" x2="11" y2="21"/>
+                    <line x1="1" y1="11" x2="3" y2="11"/>
+                    <line x1="19" y1="11" x2="21" y2="11"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="16.36" y1="16.36" x2="17.78" y2="17.78"/>
+                    <line x1="4.22" y1="17.78" x2="5.64" y2="16.36"/>
+                    <line x1="16.36" y1="5.64" x2="17.78" y2="4.22"/>
+                </svg>
+            </button>
+
+            <!-- Bouton Déconnexion -->
+            <button
+                class="btn btn-supprimer btn-sm"
+                id="btnDeconnexion"
+                type="button"
+                aria-label="Se déconnecter"
+            >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     width="18" height="18" aria-hidden="true">
+                    <path d="M9 3H5a2 2 0 00-2 2v10a2 2 0 002 2h4"/>
+                    <polyline points="14 7 19 12 14 17"/>
+                    <line x1="19" y1="12" x2="7" y2="12"/>
+                </svg>
+                <span class="libelle-deconnexion" data-i18n="navbar.deconnexion">Déconnexion</span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Mise en page : sidebar + contenu principal -->
+    <div class="mise-en-page">
+
+        <!-- Overlay mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+        <!-- Menu latéral (Sidebar) -->
+        <nav class="sidebar" id="sidebar" aria-label="Navigation principale">
+            <div class="sidebar-titre" data-i18n="sidebar.navigation">Navigation</div>
+
+            <ul class="sidebar-nav">
+                <li>
+                    <button
+                        class="sidebar-lien"
+                        data-vue="dashboard"
+                        aria-current="page"
+                        type="button"
+                    >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="2" y="2" width="7" height="7" rx="1"/>
+                            <rect x="11" y="2" width="7" height="7" rx="1"/>
+                            <rect x="2" y="11" width="7" height="7" rx="1"/>
+                            <rect x="11" y="11" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span data-i18n="sidebar.dashboard">Tableau de bord</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button
+                        class="sidebar-lien"
+                        data-vue="vehicules"
+                        type="button"
+                    >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M4 11l1.5-4h9l1.5 4"/>
+                            <rect x="2" y="10.5" width="16" height="6" rx="1.5"/>
+                            <circle cx="6" cy="17" r="1.5"/>
+                            <circle cx="14" cy="17" r="1.5"/>
+                        </svg>
+                        <span data-i18n="sidebar.vehicules">Véhicules</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button
+                        class="sidebar-lien"
+                        data-vue="marques"
+                        type="button"
+                    >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M10 2l2.4 4.8 5.3.8-3.85 3.75.9 5.3L10 14.25 5.25 16.65l.9-5.3L2.3 7.6l5.3-.8z"/>
+                        </svg>
+                        <span data-i18n="sidebar.marques">Marques</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button
+                        class="sidebar-lien"
+                        data-vue="clients"
+                        type="button"
+                    >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M14 17v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1"/>
+                            <circle cx="8.5" cy="8" r="3"/>
+                            <path d="M19 17v-1a4 4 0 00-3-3.87"/>
+                            <path d="M13 5.13a4 4 0 010 5.74"/>
+                        </svg>
+                        <span data-i18n="sidebar.clients">Clients</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button
+                        class="sidebar-lien"
+                        data-vue="reservations"
+                        type="button"
+                    >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="2" y="4" width="16" height="14" rx="2"/>
+                            <line x1="6" y1="2" x2="6" y2="6"/>
+                            <line x1="14" y1="2" x2="14" y2="6"/>
+                            <line x1="2" y1="9" x2="18" y2="9"/>
+                            <line x1="6" y1="13" x2="8" y2="13"/>
+                            <line x1="10" y1="13" x2="14" y2="13"/>
+                        </svg>
+                        <span data-i18n="sidebar.reservations">Réservations</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button
+                        class="sidebar-lien"
+                        data-vue="maintenances"
+                        type="button"
+                    >
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3-3a6 6 0 01-7.33 7.33l-6.15 6.15a2.12 2.12 0 01-3-3l6.15-6.15A6 6 0 0114.7 6.3z"/>
+                        </svg>
+                        <span data-i18n="sidebar.maintenances">Maintenances</span>
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Bouton réinitialisation des données -->
+            <div class="sidebar-pied">
+                <button
+                    class="btn btn-supprimer btn-pleine-largeur btn-reinitialiser"
+                    id="btnReinitialiser"
+                    type="button"
+                    title="Réinitialiser les données d'origine"
+                >
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                         width="18" height="18" aria-hidden="true">
+                        <polyline points="1 4 1 10 7 10"/>
+                        <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+                    </svg>
+                    <span data-i18n="sidebar.reinitialiser">Réinitialiser les données</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Zone de contenu principal -->
+        <main class="contenu-principal" id="contenuPrincipal" aria-live="polite">
+
+            <!-- VUE : TABLEAU DE BORD -->
+            <section class="vue active" id="vueDashboard" aria-label="Tableau de bord">
+
+                <div class="vue-entete">
+                    <div class="vue-entete-gauche">
+                        <h1 data-i18n="dashboard.titre">Tableau de bord</h1>
+                        <p data-i18n="dashboard.sousTitre">Vue d'ensemble du parc automobile</p>
+                    </div>
+                </div>
+
+                <div class="barre-filtres-dashboard">
+                    <label for="filtrePeriode" data-i18n="dashboard.periode">Période :</label>
+                    <select id="filtrePeriode" class="select-filtre">
+                        <option value="tout" data-i18n="dashboard.tout">Tout</option>
+                        <option value="jour" data-i18n="dashboard.jour">Jour</option>
+                        <option value="semaine" data-i18n="dashboard.semaine">Semaine</option>
+                        <option value="mois" data-i18n="dashboard.mois">Mois</option>
+                        <option value="annee" data-i18n="dashboard.annee">Année</option>
+                    </select>
+
+                    <label for="filtreCategorie" data-i18n="dashboard.categorie">Catégorie :</label>
+                    <select id="filtreCategorie" class="select-filtre">
+                        <option value="toutes" data-i18n="dashboard.toutes">Toutes</option>
+                        <option value="Citadine">Citadine</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Berline">Berline</option>
+                        <option value="Utilitaire">Utilitaire</option>
+                    </select>
+                </div>
+
+                <!-- Grille 6 KPI -->
+                <div class="grille-kpi" id="grilleKpi" aria-label="Indicateurs clés"></div>
+
+                <!-- Grille 5 graphiques Chart.js -->
+                <div class="grille-graphiques" id="grilleGraphiques">
+
+                    <article class="carte-graphique">
+                        <h2 data-i18n="dashboard.graphique.statuts">Véhicules par statut</h2>
+                        <div class="conteneur-canvas">
+                            <canvas id="graphiqueStatuts" aria-label="Graphique camembert des statuts de véhicules" role="img"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="carte-graphique">
+                        <h2 data-i18n="dashboard.graphique.carburants">Répartition par carburant</h2>
+                        <div class="conteneur-canvas">
+                            <canvas id="graphiqueCarburants" aria-label="Graphique donut des types de carburant" role="img"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="carte-graphique">
+                        <h2 data-i18n="dashboard.graphique.reservationsCategorie">Réservations par catégorie</h2>
+                        <div class="conteneur-canvas">
+                            <canvas id="graphiqueReservationsCategorie" aria-label="Graphique barres des réservations par catégorie" role="img"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="carte-graphique carte-graphique-large">
+                        <h2 data-i18n="dashboard.graphique.revenusmensuels">Revenus mensuels (DH)</h2>
+                        <div class="conteneur-canvas">
+                            <canvas id="graphiqueRevenusMensuels" aria-label="Graphique ligne des revenus mensuels" role="img"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="carte-graphique">
+                        <h2 data-i18n="dashboard.graphique.coutsMaintenance">Coûts de maintenance</h2>
+                        <div class="conteneur-canvas">
+                            <canvas id="graphiqueCoutsMaintenance" aria-label="Graphique radar des coûts de maintenance" role="img"></canvas>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- VUE : VÉHICULES -->
+            <section class="vue" id="vueVehicules" aria-label="Véhicules">
+
+                <div class="vue-entete">
+                    <div class="vue-entete-gauche">
+                        <h1 data-i18n="vehicules.titre">Véhicules</h1>
+                        <p id="resumeVehicules" class="texte-secondaire"></p>
+                    </div>
+                    <div class="vue-entete-droite">
+                        <button class="btn btn-teinte btn-sm" id="btnExporterCSVVehicules" type="button">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                                <path d="M9 2v9M5 7l4 4 4-4"/>
+                                <path d="M2 14h14"/>
+                            </svg>
+                            <span data-i18n="crud.exporterCSV">Exporter CSV</span>
+                        </button>
+                        <button class="btn btn-principal btn-sm" id="btnAjouterVehicule" type="button" data-entite="vehicules">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2"
+                                 stroke-linecap="round" width="16" height="16" aria-hidden="true">
+                                <line x1="9" y1="2" x2="9" y2="16"/>
+                                <line x1="2" y1="9" x2="16" y2="9"/>
+                            </svg>
+                            <span data-i18n="crud.ajouter">Ajouter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="barre-outils" role="search">
+                    <div class="champ-recherche">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="7.5" cy="7.5" r="5.5"/>
+                            <line x1="12" y1="12" x2="17" y2="17"/>
+                        </svg>
+                        <input
+                            type="search"
+                            id="rechercheVehicules"
+                            placeholder="Rechercher..."
+                            aria-label="Rechercher un véhicule"
+                            data-i18n-placeholder="crud.rechercher"
+                        >
+                    </div>
+                    <select id="filtreStatutVehicules" class="select-filtre" aria-label="Filtrer par statut">
+                        <option value="" data-i18n="crud.tousStatuts">Tous les statuts</option>
+                        <option value="Disponible">Disponible</option>
+                        <option value="Loué">Loué</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                    <select id="filtreCategorieVehicules" class="select-filtre" aria-label="Filtrer par catégorie">
+                        <option value="" data-i18n="crud.toutesCategories">Toutes catégories</option>
+                        <option value="Citadine">Citadine</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Berline">Berline</option>
+                        <option value="Utilitaire">Utilitaire</option>
+                    </select>
+                    <select id="paginationVehicules" class="select-filtre" aria-label="Éléments par page">
+                        <option value="10">10 / page</option>
+                        <option value="25">25 / page</option>
+                        <option value="50">50 / page</option>
+                    </select>
+                </div>
+
+                <div class="conteneur-tableau">
+                    <div class="tableau-responsive">
+                        <table id="tableauVehicules" aria-label="Liste des véhicules">
+                            <thead id="enTeteVehicules"></thead>
+                            <tbody id="corpsVehicules"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="barre-pagination" id="paginationBarreVehicules" aria-label="Pagination">
+                    <span id="compteurVehicules" aria-live="polite"></span>
+                    <div class="pagination-boutons" id="boutonsPaginationVehicules" role="navigation" aria-label="Pages"></div>
+                </div>
+
+            </section>
+
+            <!-- VUE : MARQUES -->
+            <section class="vue" id="vueMarques" aria-label="Marques">
+
+                <div class="vue-entete">
+                    <div class="vue-entete-gauche">
+                        <h1 data-i18n="marques.titre">Marques</h1>
+                        <p id="resumeMarques" class="texte-secondaire"></p>
+                    </div>
+                    <div class="vue-entete-droite">
+                        <button class="btn btn-teinte btn-sm" id="btnExporterCSVMarques" type="button">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                                <path d="M9 2v9M5 7l4 4 4-4"/>
+                                <path d="M2 14h14"/>
+                            </svg>
+                            <span data-i18n="crud.exporterCSV">Exporter CSV</span>
+                        </button>
+                        <button class="btn btn-principal btn-sm" id="btnAjouterMarque" type="button" data-entite="marques">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2"
+                                 stroke-linecap="round" width="16" height="16" aria-hidden="true">
+                                <line x1="9" y1="2" x2="9" y2="16"/>
+                                <line x1="2" y1="9" x2="16" y2="9"/>
+                            </svg>
+                            <span data-i18n="crud.ajouter">Ajouter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="barre-outils" role="search">
+                    <div class="champ-recherche">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="7.5" cy="7.5" r="5.5"/>
+                            <line x1="12" y1="12" x2="17" y2="17"/>
+                        </svg>
+                        <input type="search" id="rechercheMarques" placeholder="Rechercher..." aria-label="Rechercher une marque" data-i18n-placeholder="crud.rechercher">
+                    </div>
+                    <select id="filtreSegmentMarques" class="select-filtre" aria-label="Filtrer par segment">
+                        <option value="" data-i18n="crud.tousSegments">Tous segments</option>
+                        <option value="Économique">Économique</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                    <select id="filtreStatutMarques" class="select-filtre" aria-label="Filtrer par statut">
+                        <option value="" data-i18n="crud.tousStatuts">Tous statuts</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                    <select id="paginationMarques" class="select-filtre" aria-label="Éléments par page">
+                        <option value="10">10 / page</option>
+                        <option value="25">25 / page</option>
+                        <option value="50">50 / page</option>
+                    </select>
+                </div>
+
+                <div class="conteneur-tableau">
+                    <div class="tableau-responsive">
+                        <table id="tableauMarques" aria-label="Liste des marques">
+                            <thead id="enTeteMarques"></thead>
+                            <tbody id="corpsMarques"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="barre-pagination" id="paginationBarreMarques" aria-label="Pagination">
+                    <span id="compteurMarques" aria-live="polite"></span>
+                    <div class="pagination-boutons" id="boutonsPaginationMarques" role="navigation" aria-label="Pages"></div>
+                </div>
+
+            </section>
+
+            <!-- VUE : CLIENTS -->
+            <section class="vue" id="vueClients" aria-label="Clients">
+
+                <div class="vue-entete">
+                    <div class="vue-entete-gauche">
+                        <h1 data-i18n="clients.titre">Clients</h1>
+                        <p id="resumeClients" class="texte-secondaire"></p>
+                    </div>
+                    <div class="vue-entete-droite">
+                        <button class="btn btn-teinte btn-sm" id="btnExporterCSVClients" type="button">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                                <path d="M9 2v9M5 7l4 4 4-4"/>
+                                <path d="M2 14h14"/>
+                            </svg>
+                            <span data-i18n="crud.exporterCSV">Exporter CSV</span>
+                        </button>
+                        <button class="btn btn-principal btn-sm" id="btnAjouterClient" type="button" data-entite="clients">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2"
+                                 stroke-linecap="round" width="16" height="16" aria-hidden="true">
+                                <line x1="9" y1="2" x2="9" y2="16"/>
+                                <line x1="2" y1="9" x2="16" y2="9"/>
+                            </svg>
+                            <span data-i18n="crud.ajouter">Ajouter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="barre-outils" role="search">
+                    <div class="champ-recherche">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="7.5" cy="7.5" r="5.5"/>
+                            <line x1="12" y1="12" x2="17" y2="17"/>
+                        </svg>
+                        <input type="search" id="rechercheClients" placeholder="Rechercher..." aria-label="Rechercher un client" data-i18n-placeholder="crud.rechercher">
+                    </div>
+                    <select id="filtreVilleClients" class="select-filtre" aria-label="Filtrer par ville">
+                        <option value="" data-i18n="crud.toutesVilles">Toutes villes</option>
+                        <option value="Casablanca">Casablanca</option>
+                        <option value="Rabat">Rabat</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Fès">Fès</option>
+                        <option value="Tanger">Tanger</option>
+                        <option value="Agadir">Agadir</option>
+                    </select>
+                    <select id="filtreTypeClient" class="select-filtre" aria-label="Filtrer par type">
+                        <option value="" data-i18n="crud.tousTypes">Tous types</option>
+                        <option value="Particulier">Particulier</option>
+                        <option value="Entreprise">Entreprise</option>
+                    </select>
+                    <select id="paginationClients" class="select-filtre" aria-label="Éléments par page">
+                        <option value="10">10 / page</option>
+                        <option value="25">25 / page</option>
+                        <option value="50">50 / page</option>
+                    </select>
+                </div>
+
+                <div class="conteneur-tableau">
+                    <div class="tableau-responsive">
+                        <table id="tableauClients" aria-label="Liste des clients">
+                            <thead id="enTeteClients"></thead>
+                            <tbody id="corpsClients"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="barre-pagination" id="paginationBarreClients" aria-label="Pagination">
+                    <span id="compteurClients" aria-live="polite"></span>
+                    <div class="pagination-boutons" id="boutonsPaginationClients" role="navigation" aria-label="Pages"></div>
+                </div>
+
+            </section>
+
+            <!-- VUE : RÉSERVATIONS -->
+            <section class="vue" id="vueReservations" aria-label="Réservations">
+
+                <div class="vue-entete">
+                    <div class="vue-entete-gauche">
+                        <h1 data-i18n="reservations.titre">Réservations</h1>
+                        <p id="resumeReservations" class="texte-secondaire"></p>
+                    </div>
+                    <div class="vue-entete-droite">
+                        <button class="btn btn-teinte btn-sm" id="btnExporterCSVReservations" type="button">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                                <path d="M9 2v9M5 7l4 4 4-4"/>
+                                <path d="M2 14h14"/>
+                            </svg>
+                            <span data-i18n="crud.exporterCSV">Exporter CSV</span>
+                        </button>
+                        <button class="btn btn-principal btn-sm" id="btnAjouterReservation" type="button" data-entite="reservations">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2"
+                                 stroke-linecap="round" width="16" height="16" aria-hidden="true">
+                                <line x1="9" y1="2" x2="9" y2="16"/>
+                                <line x1="2" y1="9" x2="16" y2="9"/>
+                            </svg>
+                            <span data-i18n="crud.ajouter">Ajouter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="barre-outils" role="search">
+                    <div class="champ-recherche">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="7.5" cy="7.5" r="5.5"/>
+                            <line x1="12" y1="12" x2="17" y2="17"/>
+                        </svg>
+                        <input type="search" id="rechercheReservations" placeholder="Rechercher..." aria-label="Rechercher une réservation" data-i18n-placeholder="crud.rechercher">
+                    </div>
+                    <select id="filtreStatutReservations" class="select-filtre" aria-label="Filtrer par statut">
+                        <option value="" data-i18n="crud.tousStatuts">Tous statuts</option>
+                        <option value="En cours">En cours</option>
+                        <option value="Terminée">Terminée</option>
+                        <option value="Annulée">Annulée</option>
+                    </select>
+                    <select id="filtreCategorieReservations" class="select-filtre" aria-label="Filtrer par catégorie">
+                        <option value="" data-i18n="crud.toutesCategories">Toutes catégories</option>
+                        <option value="Citadine">Citadine</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Berline">Berline</option>
+                        <option value="Utilitaire">Utilitaire</option>
+                    </select>
+                    <select id="paginationReservations" class="select-filtre" aria-label="Éléments par page">
+                        <option value="10">10 / page</option>
+                        <option value="25">25 / page</option>
+                        <option value="50">50 / page</option>
+                    </select>
+                </div>
+
+                <div class="conteneur-tableau">
+                    <div class="tableau-responsive">
+                        <table id="tableauReservations" aria-label="Liste des réservations">
+                            <thead id="enTeteReservations"></thead>
+                            <tbody id="corpsReservations"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="barre-pagination" id="paginationBarreReservations" aria-label="Pagination">
+                    <span id="compteurReservations" aria-live="polite"></span>
+                    <div class="pagination-boutons" id="boutonsPaginationReservations" role="navigation" aria-label="Pages"></div>
+                </div>
+
+            </section>
+
+            <!-- VUE : MAINTENANCES -->
+            <section class="vue" id="vueMaintenances" aria-label="Maintenances">
+
+                <div class="vue-entete">
+                    <div class="vue-entete-gauche">
+                        <h1 data-i18n="maintenances.titre">Maintenances</h1>
+                        <p id="resumeMaintenances" class="texte-secondaire"></p>
+                    </div>
+                    <div class="vue-entete-droite">
+                        <button class="btn btn-teinte btn-sm" id="btnExporterCSVMaintenances" type="button">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                                <path d="M9 2v9M5 7l4 4 4-4"/>
+                                <path d="M2 14h14"/>
+                            </svg>
+                            <span data-i18n="crud.exporterCSV">Exporter CSV</span>
+                        </button>
+                        <button class="btn btn-principal btn-sm" id="btnAjouterMaintenance" type="button" data-entite="maintenances">
+                            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2"
+                                 stroke-linecap="round" width="16" height="16" aria-hidden="true">
+                                <line x1="9" y1="2" x2="9" y2="16"/>
+                                <line x1="2" y1="9" x2="16" y2="9"/>
+                            </svg>
+                            <span data-i18n="crud.ajouter">Ajouter</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="barre-outils" role="search">
+                    <div class="champ-recherche">
+                        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="7.5" cy="7.5" r="5.5"/>
+                            <line x1="12" y1="12" x2="17" y2="17"/>
+                        </svg>
+                        <input type="search" id="rechercheMaintenances" placeholder="Rechercher..." aria-label="Rechercher une maintenance" data-i18n-placeholder="crud.rechercher">
+                    </div>
+                    <select id="filtreTypeIntervention" class="select-filtre" aria-label="Filtrer par type">
+                        <option value="" data-i18n="crud.tousTypes">Tous types</option>
+                        <option value="Vidange">Vidange</option>
+                        <option value="Pneus">Pneus</option>
+                        <option value="Freins">Freins</option>
+                        <option value="Contrôle">Contrôle</option>
+                        <option value="Réparation">Réparation</option>
+                    </select>
+                    <select id="filtreStatutMaintenances" class="select-filtre" aria-label="Filtrer par statut">
+                        <option value="" data-i18n="crud.tousStatuts">Tous statuts</option>
+                        <option value="Planifiée">Planifiée</option>
+                        <option value="En cours">En cours</option>
+                        <option value="Terminée">Terminée</option>
+                    </select>
+                    <select id="paginationMaintenances" class="select-filtre" aria-label="Éléments par page">
+                        <option value="10">10 / page</option>
+                        <option value="25">25 / page</option>
+                        <option value="50">50 / page</option>
+                    </select>
+                </div>
+
+                <div class="conteneur-tableau">
+                    <div class="tableau-responsive">
+                        <table id="tableauMaintenances" aria-label="Liste des maintenances">
+                            <thead id="enTeteMaintenances"></thead>
+                            <tbody id="corpsMaintenances"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="barre-pagination" id="paginationBarreMaintenances" aria-label="Pagination">
+                    <span id="compteurMaintenances" aria-live="polite"></span>
+                    <div class="pagination-boutons" id="boutonsPaginationMaintenances" role="navigation" aria-label="Pages"></div>
+                </div>
+
+            </section>
+
+            <!-- VUE : FORMULAIRE (Créer / Modifier) -->
+            <section class="vue" id="vueFormulaire" aria-label="Formulaire">
+                <div id="conteneurFormulaire"></div>
+            </section>
+
+            <!-- VUE : DÉTAILS -->
+            <section class="vue" id="vueDetails" aria-label="Détails">
+                <div id="conteneurDetails"></div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Ordre de chargement strict : CDN -> donnees -> i18n -> utils -> auth -> crud -> dashboard -> app -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/donnees.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/crud.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
