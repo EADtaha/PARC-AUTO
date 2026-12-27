@@ -3,7 +3,7 @@
 // Conforme à REFERENCE_BIBLE.md et cahier_des_charges_parc_auto.md
 // ============================================================
 
-// EX1 : Classes ES6 (Bonus POO +1.0 pt)
+// Classes ES6 (Bonus POO +1.0 pt)
 class Vehicule {
     constructor(id, immatriculation, marqueId, modele, categorie, annee, carburant, kilometrage, prixJour, statut, photo) {
         this.id = id;
@@ -91,7 +91,7 @@ class GestionnaireParc {
     }
 }
 
-// EX2 : Compte unique — le propriétaire (gérant) de l'agence
+// Compte unique — le propriétaire (gérant) de l'agence
 const utilisateurs = [
     { id: 1, nom: "Propriétaire", email: "admin@app.com", motDePasse: "admin123" }
 ];
@@ -99,7 +99,7 @@ const utilisateurs = [
 // Date du jour au format YYYY-MM-DD pour la réservation du jour (filtre Dashboard "Jour")
 const dateAujourdhui = new Date().toISOString().slice(0, 10);
 
-// EX3 : Données initiales réalistes (12 à 15 enregistrements par entité)
+// Données initiales réalistes (12 à 15 enregistrements par entité)
 // Note : Marque 12 (Volvo), Véhicule 12 (Renault Express) et Client 12 (Nadia Tazi) sont sans référence pour tester la suppression libre
 const donneesInitiales = {
     marques: [

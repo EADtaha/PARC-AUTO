@@ -1,9 +1,9 @@
 // ============================================================
-// js/crud.js — Un seul moteur CRUD pour les 5 entités
-// Dépend de : donnees.js, i18n.js, utils.js, auth.js
+// crud.js : ajout, modification, suppression et affichage
+// pour les 5 entités (véhicules, marques, clients, réservations, maintenances)
 // ============================================================
 
-// EX1 : Fonction d'aide pour créer un élément HTML
+// Petites fonctions pour créer des éléments HTML
 function creerElement(balise, classe, texte) {
     const element = document.createElement(balise);
     if (classe) {
@@ -22,7 +22,7 @@ function creerBouton(texte, classe, action) {
     return bouton;
 }
 
-// EX2 : Configuration de chaque entité
+// Configuration des champs pour chaque entité
 // champ = { nom, type, options, lien }
 const configurationCrud = {
     vehicules: {
@@ -92,7 +92,7 @@ const configurationCrud = {
     }
 };
 
-// Page et tri actuels de chaque entité
+// Page et tri de chaque entité
 const etatCrud = {};
 Object.keys(configurationCrud).forEach(function(entite) {
     etatCrud[entite] = { page: 1, colonne: "id", sens: 1 };
@@ -102,7 +102,7 @@ function cleDuChamp(champ) {
     return champ.cle || champ.nom;
 }
 
-// Valeur affichée : nom lié, valeur traduite ou valeur brute
+// Retourne la valeur à afficher dans le tableau
 function valeurAffichee(champ, element) {
     const valeur = element[cleDuChamp(champ)];
     if (champ.type === "lien") {
@@ -115,7 +115,7 @@ function valeurAffichee(champ, element) {
     return valeur;
 }
 
-// EX3 : Recherche + filtres + tri
+// Recherche, filtres et tri
 function obtenirListeFiltree(entite) {
     const config = configurationCrud[entite];
     const etat = etatCrud[entite];
@@ -135,29 +135,32 @@ function obtenirListeFiltree(entite) {
     const champTri = config.champs.find(function(champ) {
         return champ.nom === etat.colonne;
     });
-    return liste.sort(function(a, b) {
+    // on trie une copie pour ne pas modifier la liste d'origine
+    return [...liste].sort(function(a, b) {
         const valeurA = champTri ? valeurAffichee(champTri, a) : a.id;
         const valeurB = champTri ? valeurAffichee(champTri, b) : b.id;
         return String(valeurA).localeCompare(String(valeurB), undefined, { numeric: true }) * etat.sens;
     });
 }
 
-// EX4 : Afficher le tableau et la pagination
+// Afficher le tableau avec la pagination
 function afficherListe(entite) {
     const config = configurationCrud[entite];
     const etat = etatCrud[entite];
     const liste = obtenirListeFiltree(entite);
-    const parPage = Number(document.getElementById("pagination" + config.suffixe).value);
+    const parPage = Number(document.getElementById("pagination" + config.suffixe).value) || 10;
     const nombrePages = Math.max(1, Math.ceil(liste.length / parPage));
     etat.page = Math.min(etat.page, nombrePages);
     const debut = (etat.page - 1) * parPage;
     const elementsPage = liste.slice(debut, debut + parPage);
 
-    // En-tête cliquable pour le tri
+    // En-têtes cliquables pour trier
     const enTete = document.getElementById("enTete" + config.suffixe);
     enTete.innerHTML = "";
     const ligneTitre = creerElement("tr");
-    const colonnes = ["id"].concat(config.champs.map(function(champ) { return champ.nom; }));
+    const colonnes = ["id"].concat(config.champs.map(function(champ) {
+        return champ.nom;
+    }));
     colonnes.forEach(function(nom) {
         let fleche = "";
         if (etat.colonne === nom) {
@@ -166,8 +169,12 @@ function afficherListe(entite) {
         const cellule = creerElement("th", "", traduire("champ." + nom) + fleche);
         cellule.style.cursor = "pointer";
         cellule.addEventListener("click", function() {
-            etat.sens = etat.colonne === nom ? -etat.sens : 1;
-            etat.colonne = nom;
+            if (etat.colonne === nom) {
+                etat.sens = -etat.sens;
+            } else {
+                etat.colonne = nom;
+                etat.sens = 1;
+            }
             afficherListe(entite);
         });
         ligneTitre.appendChild(cellule);
@@ -175,7 +182,7 @@ function afficherListe(entite) {
     ligneTitre.appendChild(creerElement("th", "col-actions", traduire("champ.actions")));
     enTete.appendChild(ligneTitre);
 
-    // Lignes
+    // Lignes du tableau
     const corps = document.getElementById("corps" + config.suffixe);
     corps.innerHTML = "";
     elementsPage.forEach(function(element) {
@@ -209,7 +216,7 @@ function afficherListe(entite) {
         corps.appendChild(ligneVide);
     }
 
-    // Pagination
+    // Compteur et boutons de pagination
     document.getElementById("resume" + config.suffixe).textContent =
         liste.length + " — " + traduire(entite + ".titre");
     document.getElementById("compteur" + config.suffixe).textContent = traduire("crud.compteur", {
@@ -226,12 +233,16 @@ function afficherListe(entite) {
             afficherListe(entite);
         }));
     }
+    console.log("Liste affichée :", entite, liste.length + " ligne(s), page " + etat.page);
 }
 
-// EX5 : Validation d'un champ (retourne la clé de l'erreur, ou "")
+// Vérifier un champ (renvoie la clé de l'erreur ou "")
 function validerChamp(champ, valeur, valeurs, entite, id) {
     if (valeur === "") {
-        return champ.type === "lien" || champ.type === "liste" ? "crud.erreur.selection" : "crud.erreur.obligatoire";
+        if (champ.type === "lien" || champ.type === "liste") {
+            return "crud.erreur.selection";
+        }
+        return "crud.erreur.obligatoire";
     }
     if (champ.type === "email" && !emailValide(valeur)) {
         return "crud.erreur.email";
@@ -253,16 +264,19 @@ function validerChamp(champ, valeur, valeurs, entite, id) {
     if (champ.type === "number" && !(Number(valeur) > 0)) {
         return "crud.erreur.nombrePositif";
     }
-    if (champ.type === "annee" && !(Number(valeur) >= 1990 && Number(valeur) <= new Date().getFullYear())) {
-        return "crud.erreur.annee";
+    if (champ.type === "annee") {
+        const annee = Number(valeur);
+        if (!(annee >= 1990 && annee <= new Date().getFullYear())) {
+            return "crud.erreur.annee";
+        }
     }
-    if (champ.nom === "dateFin" && valeur < valeurs.dateDebut) {
+    if (champ.nom === "dateFin" && valeurs.dateDebut && valeur < valeurs.dateDebut) {
         return "crud.erreur.dates";
     }
     return "";
 }
 
-// EX6 : Formulaire créer / modifier
+// Formulaire d'ajout et de modification
 function afficherFormulaire(entite, id) {
     if (!estAdmin()) {
         return;
@@ -279,7 +293,9 @@ function afficherFormulaire(entite, id) {
     const titre = (ancien ? "crud.modif." : "crud.ajout.") + entite;
     formulaire.appendChild(creerElement("h2", "", traduire(titre)));
     const grille = creerElement("div", "grille-champs");
-    const champsSaisis = config.champs.filter(function(champ) { return champ.type !== "calcul"; });
+    const champsSaisis = config.champs.filter(function(champ) {
+        return champ.type !== "calcul";
+    });
     const saisies = {};
 
     champsSaisis.forEach(function(champ) {
@@ -291,7 +307,9 @@ function afficherFormulaire(entite, id) {
             saisie = creerElement("select", "champ-saisie");
             let choix = [];
             if (champ.type === "liste") {
-                choix = champ.options.map(function(o) { return { valeur: o, texte: traduireValeur(o) }; });
+                choix = champ.options.map(function(o) {
+                    return { valeur: o, texte: traduireValeur(o) };
+                });
             } else {
                 choix = gestionnaireParc.charger(champ.lien).map(function(o) {
                     return { valeur: o.id, texte: o[champ.champLie] };
@@ -312,6 +330,9 @@ function afficherFormulaire(entite, id) {
         const erreur = creerElement("p", "erreurChamp");
         saisies[champ.nom] = { champ: champ, saisie: saisie, erreur: erreur };
         saisie.addEventListener("input", function() {
+            verifier(champ.nom);
+        });
+        saisie.addEventListener("change", function() {
             verifier(champ.nom);
         });
         groupe.appendChild(etiquette);
@@ -349,7 +370,7 @@ function afficherFormulaire(entite, id) {
     formulaire.appendChild(actions);
     formulaire.addEventListener("submit", function(evenement) {
         evenement.preventDefault();
-        // map vérifie tous les champs pour afficher toutes les erreurs
+        // on vérifie tous les champs pour afficher toutes les erreurs
         const resultats = Object.keys(saisies).map(verifier);
         if (resultats.includes(false)) {
             return;
@@ -358,12 +379,14 @@ function afficherFormulaire(entite, id) {
     });
     conteneur.appendChild(formulaire);
     montrerSection("vueFormulaire");
+    console.log("Formulaire ouvert :", titre);
 }
 
+// Enregistrer les données (ajout ou modification)
 function enregistrerElement(entite, ancien, valeurs) {
     const liste = gestionnaireParc.charger(entite);
-    // On garde les anciennes propriétés (ex. photo)
-    const element = Object.assign({}, ancien);
+    // copie de l'ancien élément pour garder les autres propriétés (ex : photo)
+    const element = { ...ancien };
     element.id = ancien ? ancien.id : genererNouvelId(liste);
 
     configurationCrud[entite].champs.forEach(function(champ) {
@@ -374,29 +397,40 @@ function enregistrerElement(entite, ancien, valeurs) {
         element[cleDuChamp(champ)] = estNombre ? Number(valeurs[champ.nom]) : valeurs[champ.nom];
     });
 
-    // Réservation : jours, montant et catégorie calculés
+    // pour une réservation, on calcule les jours, le montant et la catégorie
     if (entite === "reservations") {
         const vehicule = gestionnaireParc.charger("vehicules").find(function(v) {
             return v.id === element.vehiculeId;
         });
-        const difference = new Date(element.dateFin) - new Date(element.dateDebut);
-        element.nbJours = Math.max(1, Math.round(difference / 86400000));
-        element.montantTotal = element.nbJours * vehicule.prixJour;
-        element.categorie = vehicule.categorie;
+        if (vehicule) {
+            const debut = new Date(element.dateDebut + "T00:00:00");
+            const fin = new Date(element.dateFin + "T00:00:00");
+            element.nbJours = Math.max(1, Math.round((fin - debut) / 86400000));
+            element.montantTotal = element.nbJours * Number(vehicule.prixJour);
+            element.categorie = vehicule.categorie;
+        }
     }
 
     const nouvelleListe = ancien
-        ? liste.map(function(e) { return e.id === element.id ? element : e; })
+        ? liste.map(function(e) {
+            return e.id === element.id ? element : e;
+        })
         : liste.concat([element]);
     gestionnaireParc.sauvegarder(entite, nouvelleListe);
     Swal.fire({ icon: "success", text: traduire(ancien ? "crud.succes.modification" : "crud.succes.ajout") });
     afficherVue(entite);
+    console.log("Enregistrement :", entite, "#" + element.id);
 }
 
-// EX7 : Détails + export PDF
+// Afficher les détails et exporter en PDF
 function afficherDetails(entite, id) {
     const config = configurationCrud[entite];
-    const element = gestionnaireParc.charger(entite).find(function(e) { return e.id === id; });
+    const element = gestionnaireParc.charger(entite).find(function(e) {
+        return e.id === id;
+    });
+    if (!element) {
+        return;
+    }
     const conteneur = document.getElementById("conteneurDetails");
     conteneur.innerHTML = "";
     const carte = creerElement("div", "details-carte");
@@ -405,7 +439,7 @@ function afficherDetails(entite, id) {
     if (element.photo) {
         const image = creerElement("img", "photo-vehicule-detail");
         image.src = element.photo;
-        image.alt = element.modele;
+        image.alt = element.modele || "";
         carte.appendChild(image);
     }
 
@@ -420,7 +454,7 @@ function afficherDetails(entite, id) {
 
     const actions = creerElement("div", "details-actions");
     actions.appendChild(creerBouton(traduire("crud.exporterPDF"), "btn-principal", function() {
-        // Le PDF reste en français
+        // le PDF est toujours en français
         const lignes = config.champs.map(function(champ) {
             const valeur = champ.type === "lien" ? valeurAffichee(champ, element) : element[cleDuChamp(champ)];
             return { libelle: traductions.fr["champ." + champ.nom], valeur: valeur };
@@ -433,16 +467,22 @@ function afficherDetails(entite, id) {
     carte.appendChild(actions);
     conteneur.appendChild(carte);
     montrerSection("vueDetails");
+    console.log("Détails affichés :", entite, "#" + id);
 }
 
-// EX8 : Suppression avec vérification des références
+// Supprimer avec vérification des références
 function supprimerElement(entite, id) {
     if (!estAdmin()) {
         return;
     }
     const config = configurationCrud[entite];
     const liste = gestionnaireParc.charger(entite);
-    const element = liste.find(function(e) { return e.id === id; });
+    const element = liste.find(function(e) {
+        return e.id === id;
+    });
+    if (!element) {
+        return;
+    }
     const references = estReferencePar(entite, id);
 
     if (references > 0) {
@@ -463,14 +503,18 @@ function supprimerElement(entite, id) {
         cancelButtonText: traduire("crud.annuler")
     }).then(function(reponse) {
         if (reponse.isConfirmed) {
-            gestionnaireParc.sauvegarder(entite, liste.filter(function(e) { return e.id !== id; }));
+            const nouvelleListe = liste.filter(function(e) {
+                return e.id !== id;
+            });
+            gestionnaireParc.sauvegarder(entite, nouvelleListe);
             afficherListe(entite);
             Swal.fire({ icon: "success", text: traduire("crud.succes.suppression") });
+            console.log("Suppression :", entite, "#" + id, "| restant :", nouvelleListe.length);
         }
     });
 }
 
-// EX9 : Brancher recherche, filtres, ajout et export CSV
+// Brancher la recherche, les filtres, l'ajout et l'export CSV
 Object.keys(configurationCrud).forEach(function(entite) {
     const config = configurationCrud[entite];
     function revenirPageUne() {
@@ -491,9 +535,13 @@ Object.keys(configurationCrud).forEach(function(entite) {
             Swal.fire({ icon: "info", text: traduire("crud.exportCSV.vide") });
             return;
         }
-        const entetes = config.champs.map(function(champ) { return traduire("champ." + champ.nom); });
+        const entetes = config.champs.map(function(champ) {
+            return traduire("champ." + champ.nom);
+        });
         const lignes = liste.map(function(element) {
-            return config.champs.map(function(champ) { return valeurAffichee(champ, element); });
+            return config.champs.map(function(champ) {
+                return valeurAffichee(champ, element);
+            });
         });
         exporterCSV(entite, entetes, lignes);
     });

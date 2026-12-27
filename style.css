@@ -761,7 +761,7 @@ body.sombre .select-filtre {
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.875rem;
+    font-size: 0.84rem;
 }
 
 thead th {
@@ -771,7 +771,7 @@ thead th {
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 13px var(--espace-4);
+    padding: 13px 10px;
     text-align: start;
     white-space: nowrap;
     cursor: pointer;
@@ -808,7 +808,7 @@ tbody tr:hover {
 }
 
 tbody td {
-    padding: 13px var(--espace-4);
+    padding: 12px 10px;
     color: var(--texte-principal);
     vertical-align: middle;
 }
@@ -821,13 +821,13 @@ tbody td {
 .actions-groupe {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
 }
 
 td .btn {
     min-height: 30px;
-    padding: 0 10px;
-    font-size: 0.75rem;
+    padding: 0 8px;
+    font-size: 0.72rem;
     border-radius: 7px;
 }
 
@@ -1245,6 +1245,7 @@ p.erreurChamp.visible {
 }
 
 .carte-kpi-libelle {
+    display: block;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1254,6 +1255,9 @@ p.erreurChamp.visible {
 }
 
 .carte-kpi-chiffre {
+    display: block;
+    direction: ltr;
+    unicode-bidi: isolate;
     font-size: 2rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -1269,9 +1273,24 @@ p.erreurChamp.visible {
     line-height: 1.4;
 }
 
+[dir="rtl"] .carte-kpi-chiffre {
+    text-align: right;
+}
+
+/* Valeurs latines / numériques (plaques, montants, dates) : ordre LTR garanti en RTL */
+.valeur-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.details-champ .valeur-ltr {
+    display: inline-block;
+}
+
 .grille-graphiques {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
     gap: var(--espace-4);
 }
 

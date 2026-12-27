@@ -1,28 +1,33 @@
 // ============================================================
-// js/app.js — Navigation, menu mobile et réinitialisation
-// Ordre : CDN, donnees, i18n, utils, auth, crud, dashboard, app
+// app.js : navigation entre les vues, menu mobile et réinitialisation
 // ============================================================
 
 let vueCourante = "dashboard";
 
-// EX1 : Montrer une seule section
+// Montrer une seule section
 function montrerSection(idSection) {
-    document.querySelectorAll(".vue").forEach(function(section) {
-        section.classList.toggle("active", section.id === idSection);
-    });
+    const sections = document.querySelectorAll(".vue");
+    for (let i = 0; i < sections.length; i++) {
+        const active = sections[i].id === idSection;
+        sections[i].classList.toggle("active", active);
+    }
 }
 
-// EX2 : Naviguer vers le dashboard ou une liste
+// Afficher la page demandée (dashboard ou liste)
 function afficherVue(nom) {
     vueCourante = nom;
-    montrerSection("vue" + nom.charAt(0).toUpperCase() + nom.slice(1));
-    document.querySelectorAll(".sidebar-lien").forEach(function(lien) {
-        if (lien.dataset.vue === nom) {
-            lien.setAttribute("aria-current", "page");
+    const idSection = "vue" + nom.charAt(0).toUpperCase() + nom.slice(1);
+    montrerSection(idSection);
+
+    const liens = document.querySelectorAll(".sidebar-lien");
+    for (let i = 0; i < liens.length; i++) {
+        if (liens[i].dataset.vue === nom) {
+            liens[i].setAttribute("aria-current", "page");
         } else {
-            lien.removeAttribute("aria-current");
+            liens[i].removeAttribute("aria-current");
         }
-    });
+    }
+
     if (nom === "dashboard") {
         afficherDashboard();
     } else {
@@ -31,21 +36,39 @@ function afficherVue(nom) {
     console.log("Vue affichée :", nom);
 }
 
-// EX3 : Menu mobile
+// Menu mobile (bouton burger, overlay, touche Échap)
 const menuLateral = document.getElementById("sidebar");
 const fondMenu = document.getElementById("sidebarOverlay");
 
 function fermerMenu() {
-    menuLateral.classList.remove("ouverte");
-    fondMenu.classList.remove("visible");
+    if (menuLateral) {
+        menuLateral.classList.remove("ouverte");
+    }
+    if (fondMenu) {
+        fondMenu.classList.remove("visible");
+    }
 }
 
-document.getElementById("btnBurger").addEventListener("click", function() {
-    menuLateral.classList.toggle("ouverte");
-    fondMenu.classList.toggle("visible");
+if (document.getElementById("btnBurger")) {
+    document.getElementById("btnBurger").addEventListener("click", function() {
+        if (menuLateral) {
+            menuLateral.classList.toggle("ouverte");
+        }
+        if (fondMenu) {
+            fondMenu.classList.toggle("visible");
+        }
+    });
+}
+if (fondMenu) {
+    fondMenu.addEventListener("click", fermerMenu);
+}
+document.addEventListener("keydown", function(evenement) {
+    if (evenement.key === "Escape") {
+        fermerMenu();
+    }
 });
-fondMenu.addEventListener("click", fermerMenu);
 
+// Clic sur les liens du menu
 document.querySelectorAll(".sidebar-lien").forEach(function(lien) {
     lien.addEventListener("click", function() {
         afficherVue(lien.dataset.vue);
@@ -53,27 +76,31 @@ document.querySelectorAll(".sidebar-lien").forEach(function(lien) {
     });
 });
 
-// EX4 : Réinitialiser les données
-document.getElementById("btnReinitialiser").addEventListener("click", function() {
-    Swal.fire({
-        icon: "warning",
-        title: traduire("crud.reinitialiser.titre"),
-        text: traduire("crud.reinitialiser.texte"),
-        showCancelButton: true,
-        confirmButtonText: traduire("crud.reinitialiser.bouton"),
-        cancelButtonText: traduire("crud.annuler")
-    }).then(function(reponse) {
-        if (reponse.isConfirmed) {
-            gestionnaireParc.reinitialiserTout();
-            afficherVue(vueCourante);
-            Swal.fire({ icon: "success", text: traduire("crud.succes.reinitialisation") });
-        }
+// Réinitialiser les données
+if (document.getElementById("btnReinitialiser")) {
+    document.getElementById("btnReinitialiser").addEventListener("click", function() {
+        Swal.fire({
+            icon: "warning",
+            title: traduire("crud.reinitialiser.titre"),
+            text: traduire("crud.reinitialiser.texte"),
+            showCancelButton: true,
+            confirmButtonText: traduire("crud.reinitialiser.bouton"),
+            cancelButtonText: traduire("crud.annuler")
+        }).then(function(reponse) {
+            if (reponse.isConfirmed) {
+                gestionnaireParc.reinitialiserTout();
+                afficherVue(vueCourante);
+                Swal.fire({ icon: "success", text: traduire("crud.succes.reinitialisation") });
+                console.log("Réinitialisation :", "données d'origine restaurées");
+            }
+        });
     });
-});
+}
 
-// EX5 : Réafficher la vue quand la langue change
+// Réafficher la page quand la langue change
 document.addEventListener("langueChangee", function() {
     afficherVue(vueCourante);
 });
 
+// Afficher le dashboard au démarrage
 afficherVue("dashboard");

@@ -7,7 +7,7 @@
 const CLE_SESSION = "session";
 const CLE_THEME = "theme";
 
-// EX1 : Vérifier les identifiants avec utilisateurs.find(...)
+// Vérifier les identifiants avec utilisateurs.find(...)
 // La plateforme ne possède qu'un seul compte : le propriétaire de l'agence.
 function verifierConnexion(email, motDePasse) {
     const emailNettoye = String(email).trim().toLowerCase();
@@ -25,7 +25,7 @@ function verifierConnexion(email, motDePasse) {
     return null;
 }
 
-// EX2 : Enregistrer la session dans localStorage (sans le mot de passe)
+// Enregistrer la session dans localStorage (sans le mot de passe)
 function enregistrerSession(utilisateur) {
     const session = {
         id: utilisateur.id,
@@ -69,14 +69,14 @@ function estAdmin() {
     return estConnecte();
 }
 
-// EX3 : Déconnexion = supprimer la session puis retour au login
+// Déconnexion = supprimer la session puis retour au login
 function deconnecter() {
     localStorage.removeItem(CLE_SESSION);
     console.log("Déconnexion :", "session supprimée");
     window.location.replace("index.html");
 }
 
-// EX4 : Page de connexion (index.html)
+// Page de connexion (index.html)
 function emailValide(email) {
     const motif = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return motif.test(email);
@@ -217,7 +217,7 @@ function brancherFormulaireLogin() {
     console.log("Formulaire de connexion prêt");
 }
 
-// EX5 : Mode sombre partagé par index.html et app.html
+// Mode sombre partagé par index.html et app.html
 function appliquerTheme(theme, sansTransition) {
     const estSombre = theme === "sombre";
     const racine = document.documentElement;
@@ -287,7 +287,7 @@ function initialiserTheme() {
     });
 }
 
-// EX6 : Protection de app.html et affichage du propriétaire connecté
+// Protection de app.html et affichage du propriétaire connecté
 function protegerApplication() {
     const session = obtenirSession();
     if (session === null) {
@@ -317,7 +317,7 @@ function brancherDeconnexion() {
     console.log("Bouton de déconnexion prêt");
 }
 
-// EX7 : Point d'entrée selon la page (login ou application)
+// Point d'entrée selon la page (login ou application)
 function initialiserAuthentification() {
     // Le thème est appliqué sur les deux pages avant tout affichage
     initialiserTheme();

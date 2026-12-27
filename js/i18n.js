@@ -2,7 +2,7 @@
 // js/i18n.js — Dictionnaires FR / AR / EN, application et RTL
 // ============================================================
 
-// EX1 : Dictionnaires de traduction (mêmes clés dans les 3 langues)
+// Dictionnaires de traduction (mêmes clés dans les 3 langues)
 const traductions = {
     fr: {
         // --- Navbar & rôles ---
@@ -162,6 +162,21 @@ const traductions = {
         "crud.reinitialiser.texte": "Toutes les données d'origine seront restaurées.",
         "crud.reinitialiser.bouton": "Réinitialiser",
         "crud.exportCSV.vide": "Aucune donnée à exporter.",
+        "crud.choisir": "— Sélectionner —",
+        "crud.erreur.url": "L'adresse de l'image doit commencer par http:// ou https://.",
+        "fallback.marque": "Marque supprimée",
+        "fallback.vehicule": "Véhicule supprimé",
+        "fallback.client": "Client supprimé",
+        "alt.photo.vehicule": "Photo du véhicule {modele}",
+        "resume.vehicules": "{total} véhicules, {maintenance} en maintenance, {disponibles} disponibles. Revenu potentiel : {potentiel} DH/jour.",
+        "resume.marques": "{total} marques, {actives} actives, {inactives} inactives.",
+        "resume.clients": "{total} clients, {particuliers} particuliers, {entreprises} entreprises.",
+        "resume.reservations": "{total} réservations, {enCours} en cours. Chiffre d'affaires : {montant} DH.",
+        "resume.maintenances": "{total} maintenances, {enCours} en cours, {planifiees} planifiées. Coût total : {cout} DH.",
+        "graphique.serie.revenus": "Revenus (DH)",
+        "graphique.serie.couts": "Coûts (DH)",
+        "graphique.serie.reservations": "Réservations",
+        "graphique.serie.nombre": "Nombre",
 
         // --- Libellés des champs ---
         "champ.id": "ID",
@@ -357,6 +372,21 @@ const traductions = {
         "crud.reinitialiser.texte": "سيتم استعادة جميع البيانات الأصلية.",
         "crud.reinitialiser.bouton": "إعادة تعيين",
         "crud.exportCSV.vide": "لا توجد بيانات للتصدير.",
+        "crud.choisir": "— اختر —",
+        "crud.erreur.url": "يجب أن يبدأ رابط الصورة بـ http:// أو https://.",
+        "fallback.marque": "علامة تجارية محذوفة",
+        "fallback.vehicule": "سيارة محذوفة",
+        "fallback.client": "عميل محذوف",
+        "alt.photo.vehicule": "صورة السيارة {modele}",
+        "resume.vehicules": "{total} سيارة، {maintenance} قيد الصيانة، {disponibles} متوفرة. الإيراد المحتمل: {potentiel} درهم/يوم.",
+        "resume.marques": "{total} علامة تجارية، {actives} نشطة، {inactives} غير نشطة.",
+        "resume.clients": "{total} عميل، {particuliers} أفراد، {entreprises} شركات.",
+        "resume.reservations": "{total} حجز، {enCours} قيد التنفيذ. رقم المعاملات: {montant} درهم.",
+        "resume.maintenances": "{total} عملية صيانة، {enCours} قيد التنفيذ، {planifiees} مبرمجة. التكلفة الإجمالية: {cout} درهم.",
+        "graphique.serie.revenus": "الإيرادات (درهم)",
+        "graphique.serie.couts": "التكاليف (درهم)",
+        "graphique.serie.reservations": "الحجوزات",
+        "graphique.serie.nombre": "العدد",
 
         // --- Libellés des champs ---
         "champ.id": "المعرف",
@@ -552,6 +582,21 @@ const traductions = {
         "crud.reinitialiser.texte": "All original data will be restored.",
         "crud.reinitialiser.bouton": "Reset",
         "crud.exportCSV.vide": "No data to export.",
+        "crud.choisir": "— Select —",
+        "crud.erreur.url": "The image URL must start with http:// or https://.",
+        "fallback.marque": "Deleted brand",
+        "fallback.vehicule": "Deleted vehicle",
+        "fallback.client": "Deleted customer",
+        "alt.photo.vehicule": "Photo of vehicle {modele}",
+        "resume.vehicules": "{total} vehicles, {maintenance} under maintenance, {disponibles} available. Potential revenue: {potentiel} MAD/day.",
+        "resume.marques": "{total} brands, {actives} active, {inactives} inactive.",
+        "resume.clients": "{total} customers, {particuliers} individuals, {entreprises} companies.",
+        "resume.reservations": "{total} reservations, {enCours} ongoing. Revenue: {montant} MAD.",
+        "resume.maintenances": "{total} maintenances, {enCours} ongoing, {planifiees} scheduled. Total cost: {cout} MAD.",
+        "graphique.serie.revenus": "Revenue (MAD)",
+        "graphique.serie.couts": "Costs (MAD)",
+        "graphique.serie.reservations": "Reservations",
+        "graphique.serie.nombre": "Count",
 
         // --- Libellés des champs ---
         "champ.id": "ID",
@@ -590,7 +635,7 @@ const traductions = {
     }
 };
 
-// EX2 : Valeurs métier stockées en français, traduites uniquement à l'affichage
+// Valeurs métier stockées en français, traduites uniquement à l'affichage
 const traductionsValeurs = {
     fr: {
         "Disponible": "Disponible",
@@ -681,7 +726,7 @@ const traductionsValeurs = {
     }
 };
 
-// EX3 : Langue active (partagée avec les autres scripts)
+// Langue active (partagée avec les autres scripts)
 const LANGUE_PAR_DEFAUT = "fr";
 let langueActive = LANGUE_PAR_DEFAUT;
 
@@ -689,7 +734,7 @@ function obtenirLangueActive() {
     return langueActive;
 }
 
-// EX4 : Traduire une clé avec remplacement optionnel de paramètres {nom}
+// Traduire une clé avec remplacement optionnel de paramètres {nom}
 function traduire(cle, parametres) {
     const dictionnaire = traductions[langueActive];
     let texte = dictionnaire[cle];
@@ -709,7 +754,7 @@ function traduire(cle, parametres) {
     return texte;
 }
 
-// EX5 : Traduire une valeur métier stockée en français
+// Traduire une valeur métier stockée en français
 function traduireValeur(valeur) {
     const dictionnaire = traductionsValeurs[langueActive];
     if (dictionnaire && dictionnaire[valeur] !== undefined) {
@@ -721,7 +766,7 @@ function traduireValeur(valeur) {
     return valeur;
 }
 
-// EX6 : Appliquer une langue à toute la page (textes, placeholders, options, RTL)
+// Appliquer une langue à toute la page (textes, placeholders, options, RTL)
 function appliquerLangue(codeLangue) {
     // 1. Vérifier le code de langue demandé
     let codeValide = LANGUE_PAR_DEFAUT;
@@ -789,7 +834,7 @@ function appliquerLangue(codeLangue) {
     document.dispatchEvent(evenementLangue);
 }
 
-// EX7 : Brancher le sélecteur de langue et appliquer la langue sauvegardée
+// Brancher le sélecteur de langue et appliquer la langue sauvegardée
 function initialiserI18n() {
     const selecteurs = document.querySelectorAll("#selecteurLangue");
     for (let i = 0; i < selecteurs.length; i++) {
