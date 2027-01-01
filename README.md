@@ -31,14 +31,14 @@ Installer l'extension **Live Server**, puis cliquer sur **Go Live** sur `index.h
 |---|---|
 | `admin@app.com` | `admin123` |
 
-Le bouton « Compte de démonstration » sur la page de connexion remplit les champs automatiquement.
+Le bouton « Remplir » dans la section « Compte de démonstration » sur la page de connexion remplit les champs automatiquement.
 
 ## Fonctionnalités
 
 - **Connexion / déconnexion** : session enregistrée dans `localStorage`, page `app.html` protégée.
 - **Tableau de bord** :
   - 6 cartes KPI (total véhicules, disponibles, en maintenance, clients, réservations actives, chiffre d'affaires estimé).
-  - 5 graphiques avec Chart.js (camembert, donut, barres, ligne, radar).
+  - 5 graphiques avec Chart.js (2 donuts, barres, ligne, radar).
   - Filtres globaux par période et par catégorie.
 - **CRUD complet pour 5 entités** : véhicules, marques, clients, réservations, maintenances.
   - Recherche instantanée (debounce), filtres, tri par colonne, pagination.
@@ -61,6 +61,9 @@ Le bouton « Compte de démonstration » sur la page de connexion remplit les ch
 ├── app.html          application (dashboard + CRUD)
 ├── style.css         feuille de style unique
 ├── README.md
+├── ASSETS/
+│   ├── AT_logo.jpeg      logo de l'application
+│   └── landing_pic.jpeg  image de la page de connexion
 └── js/
     ├── donnees.js    classes ES6, compte utilisateur, données initiales, localStorage
     ├── i18n.js       traductions FR / AR / EN, RTL, application de la langue
