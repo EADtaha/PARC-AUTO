@@ -32,6 +32,8 @@ Installer l'extension **Live Server**, puis cliquer sur **Go Live** sur `index.h
 | `admin@app.com` | `admin123` |
 
 Le bouton « Remplir » dans la section « Compte de démonstration » sur la page de connexion remplit les champs automatiquement.
+<img width="1866" height="986" alt="image" src="https://github.com/user-attachments/assets/35928a45-e640-44e5-9a91-1f267901103c" />
+
 
 ## Fonctionnalités
 
@@ -78,6 +80,8 @@ Le bouton « Remplir » dans la section « Compte de démonstration » sur la pa
 ## Données
 
 Les données initiales sont définies dans `js/donnees.js` puis copiées dans `localStorage` au premier lancement. Toute modification (ajout, edition, suppression) est enregistrée dans `localStorage`, donc conservée après rechargement de la page.
+<img width="1866" height="986" alt="image" src="https://github.com/user-attachments/assets/3706b7fc-a1c0-4f47-aa8e-66466cfcf9d9" />
+
 
 ## Bibliothèques externes (CDN)
 
