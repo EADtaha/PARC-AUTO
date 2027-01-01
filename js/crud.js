@@ -115,6 +115,43 @@ function valeurAffichee(champ, element) {
     return valeur;
 }
 
+// Classe de couleur pour une pastille de statut (valeur métier brute)
+function classeBadgeStatut(valeur) {
+    const classes = {
+        "Disponible": "badge-vert",
+        "Active": "badge-vert",
+        "Terminée": "badge-vert",
+        "Loué": "badge-bleu",
+        "En cours": "badge-bleu",
+        "Maintenance": "badge-ambre",
+        "Planifiée": "badge-violet",
+        "Annulée": "badge-rouge",
+        "Inactive": "badge-gris"
+    };
+    return classes[valeur] || "badge-gris";
+}
+
+// Champs qui gagnent à être alignés à droite et lus en chiffres tabulaires
+function estChampNumerique(champ) {
+    return champ.type === "number" || champ.type === "annee" || champ.type === "calcul";
+}
+
+// Champs d'identification à garder de gauche à droite (plaques, téléphones, e-mails)
+function estChampLtr(champ) {
+    return champ.type === "plaque" || champ.type === "telephone" || champ.type === "email"
+        || champ.nom === "immatriculation" || champ.nom === "permisNumero";
+}
+
+// Texte affiché dans une cellule (montants et kilométrages avec séparateur de milliers)
+function texteCellule(champ, element) {
+    const valeur = valeurAffichee(champ, element);
+    if ((champ.type === "number" || champ.type === "calcul") && valeur !== "" && valeur !== null
+        && valeur !== undefined && !isNaN(Number(valeur))) {
+        return String(Math.round(Number(valeur))).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+    return valeur;
+}
+
 // Recherche, filtres et tri
 function obtenirListeFiltree(entite) {
     const config = configurationCrud[entite];
@@ -166,7 +203,11 @@ function afficherListe(entite) {
         if (etat.colonne === nom) {
             fleche = etat.sens === 1 ? " ▲" : " ▼";
         }
-        const cellule = creerElement("th", "", traduire("champ." + nom) + fleche);
+        const champColonne = config.champs.find(function(champ) {
+            return champ.nom === nom;
+        });
+        const classeColonne = champColonne && estChampNumerique(champColonne) ? "cellule-nombre" : "";
+        const cellule = creerElement("th", classeColonne, traduire("champ." + nom) + fleche);
         cellule.style.cursor = "pointer";
         cellule.addEventListener("click", function() {
             if (etat.colonne === nom) {
@@ -189,7 +230,20 @@ function afficherListe(entite) {
         const ligne = creerElement("tr");
         ligne.appendChild(creerElement("td", "", element.id));
         config.champs.forEach(function(champ) {
-            ligne.appendChild(creerElement("td", "", valeurAffichee(champ, element)));
+            const cellule = creerElement("td");
+            if (estChampNumerique(champ)) {
+                cellule.classList.add("cellule-nombre");
+            }
+            const valeur = texteCellule(champ, element);
+            if (champ.nom === "statut") {
+                const brut = element[cleDuChamp(champ)];
+                cellule.appendChild(creerElement("span", "badge " + classeBadgeStatut(brut), String(valeur)));
+            } else if (estChampLtr(champ) && valeur !== "" && valeur !== null && valeur !== undefined) {
+                cellule.appendChild(creerElement("span", "valeur-ltr", String(valeur)));
+            } else {
+                cellule.textContent = valeur === null || valeur === undefined ? "" : String(valeur);
+            }
+            ligne.appendChild(cellule);
         });
         const celluleActions = creerElement("td", "col-actions");
         const groupe = creerElement("div", "actions-groupe");
@@ -243,6 +297,14 @@ function validerChamp(champ, valeur, valeurs, entite, id) {
             return "crud.erreur.selection";
         }
         return "crud.erreur.obligatoire";
+    }
+    if (entite === "reservations" && champ.nom === "vehicule" && id === undefined) {
+        const vehicule = gestionnaireParc.charger("vehicules").find(function(v) {
+            return v.id === Number(valeur);
+        });
+        if (vehicule && !vehicule.estDisponible()) {
+            return "crud.erreur.indisponible";
+        }
     }
     if (champ.type === "email" && !emailValide(valeur)) {
         return "crud.erreur.email";
@@ -382,6 +444,18 @@ function afficherFormulaire(entite, id) {
     console.log("Formulaire ouvert :", titre);
 }
 
+// Mettre à jour le statut d'un véhicule lié à une réservation ou une maintenance
+function changerStatutVehicule(vehiculeId, statut) {
+    const vehicules = gestionnaireParc.charger("vehicules");
+    const vehicule = vehicules.find(function(v) {
+        return v.id === vehiculeId;
+    });
+    if (vehicule) {
+        vehicule.statut = statut;
+        gestionnaireParc.sauvegarder("vehicules", vehicules);
+    }
+}
+
 // Enregistrer les données (ajout ou modification)
 function enregistrerElement(entite, ancien, valeurs) {
     const liste = gestionnaireParc.charger(entite);
@@ -417,6 +491,17 @@ function enregistrerElement(entite, ancien, valeurs) {
         })
         : liste.concat([element]);
     gestionnaireParc.sauvegarder(entite, nouvelleListe);
+    if (entite === "reservations") {
+        changerStatutVehicule(element.vehiculeId, element.statut === "En cours" ? "Loué" : "Disponible");
+    }
+    if (entite === "maintenances") {
+        if (element.statut === "En cours") {
+            changerStatutVehicule(element.vehiculeId, "Maintenance");
+        }
+        if (element.statut === "Terminée") {
+            changerStatutVehicule(element.vehiculeId, "Disponible");
+        }
+    }
     Swal.fire({ icon: "success", text: traduire(ancien ? "crud.succes.modification" : "crud.succes.ajout") });
     afficherVue(entite);
     console.log("Enregistrement :", entite, "#" + element.id);
@@ -447,7 +532,17 @@ function afficherDetails(entite, id) {
     config.champs.forEach(function(champ) {
         const bloc = creerElement("div", "details-champ");
         bloc.appendChild(creerElement("strong", "", traduire("champ." + champ.nom) + " : "));
-        bloc.appendChild(creerElement("span", "", valeurAffichee(champ, element)));
+        const valeur = texteCellule(champ, element);
+        const zoneValeur = creerElement("span");
+        if (champ.nom === "statut") {
+            zoneValeur.className = "badge " + classeBadgeStatut(element[cleDuChamp(champ)]);
+        } else if (estChampLtr(champ)) {
+            zoneValeur.className = "valeur-ltr";
+        } else if (estChampNumerique(champ)) {
+            zoneValeur.className = "valeur-nombre";
+        }
+        zoneValeur.textContent = valeur === null || valeur === undefined ? "" : String(valeur);
+        bloc.appendChild(zoneValeur);
         grille.appendChild(bloc);
     });
     carte.appendChild(grille);

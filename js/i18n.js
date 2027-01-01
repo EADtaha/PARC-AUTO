@@ -144,6 +144,7 @@ const traductions = {
         "crud.erreur.dates": "La date de fin doit être postérieure ou égale à la date de début.",
         "crud.erreur.selection": "Veuillez sélectionner une option valide.",
         "crud.erreur.doublon": "Cette valeur existe déjà.",
+        "crud.erreur.indisponible": "Ce véhicule n'est pas disponible.",
 
         // --- Messages SweetAlert2 ---
         "crud.succes.ajout": "Enregistrement ajouté avec succès.",
@@ -354,6 +355,7 @@ const traductions = {
         "crud.erreur.dates": "يجب أن يكون تاريخ النهاية مساوياً أو بعد تاريخ البداية.",
         "crud.erreur.selection": "يرجى اختيار قيمة صالحة.",
         "crud.erreur.doublon": "هذه القيمة موجودة مسبقاً.",
+        "crud.erreur.indisponible": "هذه السيارة غير متاحة.",
 
         // --- Messages SweetAlert2 ---
         "crud.succes.ajout": "تمت إضافة السجل بنجاح.",
@@ -564,6 +566,7 @@ const traductions = {
         "crud.erreur.dates": "The end date must be on or after the start date.",
         "crud.erreur.selection": "Please select a valid option.",
         "crud.erreur.doublon": "This value already exists.",
+        "crud.erreur.indisponible": "This vehicle is not available.",
 
         // --- Messages SweetAlert2 ---
         "crud.succes.ajout": "Record added successfully.",

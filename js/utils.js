@@ -71,8 +71,13 @@ function exporterCSV(nomFichier, entetes, lignes) {
     const toutesLignes = [entetes].concat(lignes);
     const contenu = toutesLignes.map(function(ligne) {
         return ligne.map(function(valeur) {
+            let texte = String(valeur);
+            // préfixe les valeurs commençant par =, +, - ou @ pour éviter les formules Excel
+            if (["=", "+", "-", "@"].includes(texte.charAt(0))) {
+                texte = "'" + texte;
+            }
             // on met chaque valeur entre guillemets et on double les guillemets
-            return "\"" + String(valeur).replaceAll("\"", "\"\"") + "\"";
+            return "\"" + texte.replaceAll("\"", "\"\"") + "\"";
         }).join(";");
     }).join("\n");
 

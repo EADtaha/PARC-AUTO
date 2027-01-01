@@ -65,11 +65,19 @@ class GestionnaireParc {
                     localStorage.setItem(cle, JSON.stringify(liste));
                     console.log("Photos ajoutées aux véhicules existants :", photosAjoutees);
                 }
+                return liste.map(function(v) {
+                    return new Vehicule(v.id, v.immatriculation, v.marqueId, v.modele, v.categorie, v.annee, v.carburant, v.kilometrage, v.prixJour, v.statut, v.photo);
+                });
             }
             return liste;
         }
         const copie = structuredClone(donneesInitiales[entite]);
         localStorage.setItem(cle, JSON.stringify(copie));
+        if (entite === "vehicules") {
+            return copie.map(function(v) {
+                return new Vehicule(v.id, v.immatriculation, v.marqueId, v.modele, v.categorie, v.annee, v.carburant, v.kilometrage, v.prixJour, v.statut, v.photo);
+            });
+        }
         return copie;
     }
 
@@ -96,10 +104,14 @@ const utilisateurs = [
     { id: 1, nom: "Propriétaire", email: "admin@app.com", motDePasse: "admin123" }
 ];
 
-// Date du jour au format YYYY-MM-DD pour la réservation du jour (filtre Dashboard "Jour")
-const dateAujourdhui = new Date().toISOString().slice(0, 10);
+// Date relative à aujourd'hui au format YYYY-MM-DD (heure locale)
+function jourRelatif(n) {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString("sv-SE"); // YYYY-MM-DD en heure locale
+}
 
-// Données initiales réalistes (12 à 15 enregistrements par entité)
+// Données initiales réalistes (12 à 15 enregistrements par entité), datées relativement à aujourd'hui
 // Note : Marque 12 (Volvo), Véhicule 12 (Renault Express) et Client 12 (Nadia Tazi) sont sans référence pour tester la suppression libre
 const donneesInitiales = {
     marques: [
@@ -134,48 +146,48 @@ const donneesInitiales = {
     ],
 
     clients: [
-        { id: 1, nomComplet: "Youssef El Amrani", email: "youssef.amrani@mail.ma", telephone: "0661234567", ville: "Casablanca", typeClient: "Particulier", permisNumero: "MA-884210", dateInscription: "2025-01-12" },
-        { id: 2, nomComplet: "Salma Bennani", email: "salma.bennani@mail.ma", telephone: "0662345678", ville: "Rabat", typeClient: "Particulier", permisNumero: "MA-771902", dateInscription: "2025-02-05" },
-        { id: 3, nomComplet: "Atlas Logistique SARL", email: "contact@atlaslog.ma", telephone: "0522456789", ville: "Casablanca", typeClient: "Entreprise", permisNumero: "ENT-40219", dateInscription: "2025-02-19" },
-        { id: 4, nomComplet: "Karim Idrissi", email: "karim.idrissi@mail.ma", telephone: "0670112233", ville: "Marrakech", typeClient: "Particulier", permisNumero: "MA-654321", dateInscription: "2025-03-08" },
-        { id: 5, nomComplet: "Hajar Chraibi", email: "hajar.chraibi@mail.ma", telephone: "0663987654", ville: "Fès", typeClient: "Particulier", permisNumero: "MA-512098", dateInscription: "2025-04-14" },
-        { id: 6, nomComplet: "MarocTech Solutions", email: "flotte@maroctech.ma", telephone: "0537889900", ville: "Rabat", typeClient: "Entreprise", permisNumero: "ENT-55102", dateInscription: "2025-05-02" },
-        { id: 7, nomComplet: "Omar Fassi Fihri", email: "omar.fassi@mail.ma", telephone: "0664556677", ville: "Tanger", typeClient: "Particulier", permisNumero: "MA-993012", dateInscription: "2025-06-21" },
-        { id: 8, nomComplet: "Imane Alaoui", email: "imane.alaoui@mail.ma", telephone: "0668776655", ville: "Agadir", typeClient: "Particulier", permisNumero: "MA-334455", dateInscription: "2025-07-11" },
-        { id: 9, nomComplet: "Souss Transport SA", email: "direction@sousstrans.ma", telephone: "0528112244", ville: "Agadir", typeClient: "Entreprise", permisNumero: "ENT-77821", dateInscription: "2025-08-29" },
-        { id: 10, nomComplet: "Mehdi Berrada", email: "mehdi.berrada@mail.ma", telephone: "0665443322", ville: "Casablanca", typeClient: "Particulier", permisNumero: "MA-201934", dateInscription: "2025-09-16" },
-        { id: 11, nomComplet: "Zineb Ouazzani", email: "zineb.ouazzani@mail.ma", telephone: "0671889911", ville: "Tanger", typeClient: "Particulier", permisNumero: "MA-667788", dateInscription: "2025-10-03" },
-        { id: 12, nomComplet: "Nadia Tazi", email: "nadia.tazi@mail.ma", telephone: "0669001122", ville: "Fès", typeClient: "Particulier", permisNumero: "MA-119922", dateInscription: "2025-11-20" }
+        { id: 1, nomComplet: "Youssef El Amrani", email: "youssef.amrani@mail.ma", telephone: "0661234567", ville: "Casablanca", typeClient: "Particulier", permisNumero: "MA-884210", dateInscription: jourRelatif(-390) },
+        { id: 2, nomComplet: "Salma Bennani", email: "salma.bennani@mail.ma", telephone: "0662345678", ville: "Rabat", typeClient: "Particulier", permisNumero: "MA-771902", dateInscription: jourRelatif(-360) },
+        { id: 3, nomComplet: "Atlas Logistique SARL", email: "contact@atlaslog.ma", telephone: "0522456789", ville: "Casablanca", typeClient: "Entreprise", permisNumero: "ENT-40219", dateInscription: jourRelatif(-330) },
+        { id: 4, nomComplet: "Karim Idrissi", email: "karim.idrissi@mail.ma", telephone: "0670112233", ville: "Marrakech", typeClient: "Particulier", permisNumero: "MA-654321", dateInscription: jourRelatif(-290) },
+        { id: 5, nomComplet: "Hajar Chraibi", email: "hajar.chraibi@mail.ma", telephone: "0663987654", ville: "Fès", typeClient: "Particulier", permisNumero: "MA-512098", dateInscription: jourRelatif(-250) },
+        { id: 6, nomComplet: "MarocTech Solutions", email: "flotte@maroctech.ma", telephone: "0537889900", ville: "Rabat", typeClient: "Entreprise", permisNumero: "ENT-55102", dateInscription: jourRelatif(-210) },
+        { id: 7, nomComplet: "Omar Fassi Fihri", email: "omar.fassi@mail.ma", telephone: "0664556677", ville: "Tanger", typeClient: "Particulier", permisNumero: "MA-993012", dateInscription: jourRelatif(-170) },
+        { id: 8, nomComplet: "Imane Alaoui", email: "imane.alaoui@mail.ma", telephone: "0668776655", ville: "Agadir", typeClient: "Particulier", permisNumero: "MA-334455", dateInscription: jourRelatif(-130) },
+        { id: 9, nomComplet: "Souss Transport SA", email: "direction@sousstrans.ma", telephone: "0528112244", ville: "Agadir", typeClient: "Entreprise", permisNumero: "ENT-77821", dateInscription: jourRelatif(-95) },
+        { id: 10, nomComplet: "Mehdi Berrada", email: "mehdi.berrada@mail.ma", telephone: "0665443322", ville: "Casablanca", typeClient: "Particulier", permisNumero: "MA-201934", dateInscription: jourRelatif(-60) },
+        { id: 11, nomComplet: "Zineb Ouazzani", email: "zineb.ouazzani@mail.ma", telephone: "0671889911", ville: "Tanger", typeClient: "Particulier", permisNumero: "MA-667788", dateInscription: jourRelatif(-25) },
+        { id: 12, nomComplet: "Nadia Tazi", email: "nadia.tazi@mail.ma", telephone: "0669001122", ville: "Fès", typeClient: "Particulier", permisNumero: "MA-119922", dateInscription: jourRelatif(-10) }
     ],
 
     reservations: [
-        { id: 1, vehiculeId: 2, clientId: 1, dateDebut: dateAujourdhui, dateFin: dateAujourdhui, nbJours: 1, montantTotal: 320, statut: "En cours", categorie: "Citadine" },
-        { id: 2, vehiculeId: 4, clientId: 2, dateDebut: "2026-12-20", dateFin: "2026-12-27", nbJours: 7, montantTotal: 3150, statut: "En cours", categorie: "SUV" },
-        { id: 3, vehiculeId: 8, clientId: 3, dateDebut: "2026-12-22", dateFin: "2026-12-28", nbJours: 6, montantTotal: 5700, statut: "En cours", categorie: "Berline" },
-        { id: 4, vehiculeId: 1, clientId: 4, dateDebut: "2026-11-05", dateFin: "2026-11-10", nbJours: 5, montantTotal: 1400, statut: "Terminée", categorie: "Citadine" },
-        { id: 5, vehiculeId: 5, clientId: 5, dateDebut: "2026-10-12", dateFin: "2026-10-18", nbJours: 6, montantTotal: 3720, statut: "Terminée", categorie: "SUV" },
-        { id: 6, vehiculeId: 7, clientId: 6, dateDebut: "2026-09-02", dateFin: "2026-09-09", nbJours: 7, montantTotal: 3360, statut: "Terminée", categorie: "Berline" },
-        { id: 7, vehiculeId: 3, clientId: 7, dateDebut: "2026-08-14", dateFin: "2026-08-19", nbJours: 5, montantTotal: 1550, statut: "Terminée", categorie: "Citadine" },
-        { id: 8, vehiculeId: 9, clientId: 8, dateDebut: "2026-07-20", dateFin: "2026-07-25", nbJours: 5, montantTotal: 4900, statut: "Terminée", categorie: "Berline" },
-        { id: 9, vehiculeId: 10, clientId: 9, dateDebut: "2026-06-10", dateFin: "2026-06-17", nbJours: 7, montantTotal: 2520, statut: "Terminée", categorie: "Utilitaire" },
-        { id: 10, vehiculeId: 11, clientId: 10, dateDebut: "2026-05-03", dateFin: "2026-05-06", nbJours: 3, montantTotal: 2250, statut: "Annulée", categorie: "SUV" },
-        { id: 11, vehiculeId: 13, clientId: 11, dateDebut: "2026-04-11", dateFin: "2026-04-15", nbJours: 4, montantTotal: 3560, statut: "Terminée", categorie: "Berline" },
-        { id: 12, vehiculeId: 1, clientId: 6, dateDebut: "2026-03-18", dateFin: "2026-03-28", nbJours: 10, montantTotal: 2800, statut: "Terminée", categorie: "Citadine" }
+        { id: 1, vehiculeId: 2, clientId: 1, dateDebut: jourRelatif(0), dateFin: jourRelatif(0), nbJours: 1, montantTotal: 320, statut: "En cours", categorie: "Citadine" },
+        { id: 2, vehiculeId: 4, clientId: 2, dateDebut: jourRelatif(-3), dateFin: jourRelatif(4), nbJours: 7, montantTotal: 3150, statut: "En cours", categorie: "SUV" },
+        { id: 3, vehiculeId: 8, clientId: 3, dateDebut: jourRelatif(-2), dateFin: jourRelatif(4), nbJours: 6, montantTotal: 5700, statut: "En cours", categorie: "Berline" },
+        { id: 4, vehiculeId: 1, clientId: 4, dateDebut: jourRelatif(-6), dateFin: jourRelatif(-1), nbJours: 5, montantTotal: 1400, statut: "Terminée", categorie: "Citadine" },
+        { id: 5, vehiculeId: 5, clientId: 5, dateDebut: jourRelatif(-15), dateFin: jourRelatif(-9), nbJours: 6, montantTotal: 3720, statut: "Terminée", categorie: "SUV" },
+        { id: 6, vehiculeId: 7, clientId: 6, dateDebut: jourRelatif(-25), dateFin: jourRelatif(-18), nbJours: 7, montantTotal: 3360, statut: "Terminée", categorie: "Berline" },
+        { id: 7, vehiculeId: 3, clientId: 7, dateDebut: jourRelatif(-50), dateFin: jourRelatif(-45), nbJours: 5, montantTotal: 1550, statut: "Terminée", categorie: "Citadine" },
+        { id: 8, vehiculeId: 9, clientId: 8, dateDebut: jourRelatif(-80), dateFin: jourRelatif(-75), nbJours: 5, montantTotal: 4900, statut: "Terminée", categorie: "Berline" },
+        { id: 9, vehiculeId: 10, clientId: 9, dateDebut: jourRelatif(-140), dateFin: jourRelatif(-133), nbJours: 7, montantTotal: 2520, statut: "Terminée", categorie: "Utilitaire" },
+        { id: 10, vehiculeId: 11, clientId: 10, dateDebut: jourRelatif(-180), dateFin: jourRelatif(-177), nbJours: 3, montantTotal: 2250, statut: "Annulée", categorie: "SUV" },
+        { id: 11, vehiculeId: 13, clientId: 11, dateDebut: jourRelatif(-230), dateFin: jourRelatif(-226), nbJours: 4, montantTotal: 3560, statut: "Terminée", categorie: "Berline" },
+        { id: 12, vehiculeId: 1, clientId: 6, dateDebut: jourRelatif(-280), dateFin: jourRelatif(-270), nbJours: 10, montantTotal: 2800, statut: "Terminée", categorie: "Citadine" }
     ],
 
     maintenances: [
-        { id: 1, vehiculeId: 6, typeIntervention: "Réparation", dateIntervention: "2026-12-24", cout: 4200, garage: "Garage Central Casa", statut: "En cours" },
-        { id: 2, vehiculeId: 10, typeIntervention: "Freins", dateIntervention: "2026-12-23", cout: 1850, garage: "AutoPro Rabat", statut: "En cours" },
-        { id: 3, vehiculeId: 1, typeIntervention: "Vidange", dateIntervention: "2026-11-15", cout: 650, garage: "Speedy Casa", statut: "Terminée" },
-        { id: 4, vehiculeId: 2, typeIntervention: "Pneus", dateIntervention: "2026-10-28", cout: 2400, garage: "Pneumatique Atlas", statut: "Terminée" },
-        { id: 5, vehiculeId: 3, typeIntervention: "Contrôle", dateIntervention: "2026-10-05", cout: 450, garage: "Centre Visite Teknik", statut: "Terminée" },
-        { id: 6, vehiculeId: 4, typeIntervention: "Vidange", dateIntervention: "2026-09-19", cout: 780, garage: "AutoPro Rabat", statut: "Terminée" },
-        { id: 7, vehiculeId: 5, typeIntervention: "Contrôle", dateIntervention: "2026-12-30", cout: 500, garage: "Hybride Service", statut: "Planifiée" },
-        { id: 8, vehiculeId: 7, typeIntervention: "Vidange", dateIntervention: "2026-08-22", cout: 700, garage: "Toyota Atelier", statut: "Terminée" },
-        { id: 9, vehiculeId: 8, typeIntervention: "Pneus", dateIntervention: "2026-07-14", cout: 4800, garage: "Étoile Service", statut: "Terminée" },
-        { id: 10, vehiculeId: 9, typeIntervention: "Freins", dateIntervention: "2026-06-08", cout: 3100, garage: "Bavaria Motors", statut: "Terminée" },
-        { id: 11, vehiculeId: 11, typeIntervention: "Contrôle", dateIntervention: "2026-12-29", cout: 600, garage: "EV Lab Maroc", statut: "Planifiée" },
-        { id: 12, vehiculeId: 13, typeIntervention: "Réparation", dateIntervention: "2026-05-17", cout: 2900, garage: "Garage Central Casa", statut: "Terminée" }
+        { id: 1, vehiculeId: 6, typeIntervention: "Réparation", dateIntervention: jourRelatif(-1), cout: 4200, garage: "Garage Central Casa", statut: "En cours" },
+        { id: 2, vehiculeId: 10, typeIntervention: "Freins", dateIntervention: jourRelatif(0), cout: 1850, garage: "AutoPro Rabat", statut: "En cours" },
+        { id: 3, vehiculeId: 1, typeIntervention: "Vidange", dateIntervention: jourRelatif(-5), cout: 650, garage: "Speedy Casa", statut: "Terminée" },
+        { id: 4, vehiculeId: 2, typeIntervention: "Pneus", dateIntervention: jourRelatif(-12), cout: 2400, garage: "Pneumatique Atlas", statut: "Terminée" },
+        { id: 5, vehiculeId: 3, typeIntervention: "Contrôle", dateIntervention: jourRelatif(-20), cout: 450, garage: "Centre Visite Teknik", statut: "Terminée" },
+        { id: 6, vehiculeId: 4, typeIntervention: "Vidange", dateIntervention: jourRelatif(-45), cout: 780, garage: "AutoPro Rabat", statut: "Terminée" },
+        { id: 7, vehiculeId: 5, typeIntervention: "Contrôle", dateIntervention: jourRelatif(5), cout: 500, garage: "Hybride Service", statut: "Planifiée" },
+        { id: 8, vehiculeId: 7, typeIntervention: "Vidange", dateIntervention: jourRelatif(-70), cout: 700, garage: "Toyota Atelier", statut: "Terminée" },
+        { id: 9, vehiculeId: 8, typeIntervention: "Pneus", dateIntervention: jourRelatif(-120), cout: 4800, garage: "Étoile Service", statut: "Terminée" },
+        { id: 10, vehiculeId: 9, typeIntervention: "Freins", dateIntervention: jourRelatif(-160), cout: 3100, garage: "Bavaria Motors", statut: "Terminée" },
+        { id: 11, vehiculeId: 11, typeIntervention: "Contrôle", dateIntervention: jourRelatif(10), cout: 600, garage: "EV Lab Maroc", statut: "Planifiée" },
+        { id: 12, vehiculeId: 13, typeIntervention: "Réparation", dateIntervention: jourRelatif(-220), cout: 2900, garage: "Garage Central Casa", statut: "Terminée" }
     ]
 };
 
